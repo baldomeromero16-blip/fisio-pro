@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios de Fisioterapia | Fisioterapia Premium</title>
+    <meta name="description" content="Descubre todos nuestros servicios de fisioterapia: tratamiento del dolor, lesiones deportivas, rehabilitación postquirúrgica, fisioterapia respiratoria y más.">
+    <meta name="keywords" content="servicios fisioterapia, tratamiento dolor, lesiones deportivas, rehabilitación postquirúrgica, fisioterapia respiratoria, readaptación física">
+    <meta property="og:title" content="Servicios de Fisioterapia | Fisioterapia Premium">
+    <meta property="og:description" content="Tratamientos especializados para tu recuperación">
+    <link rel="canonical" href="https://baldomeromero16-blip.github.io/fisio-pro/servicios.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f4a;
+            --primary-dark: #134438;
+            --secondary: #c9a962;
+            --light: #f8f6f1;
+            --white: #ffffff;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --shadow: 0 10px 40px rgba(26, 95, 74, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--light);
+            padding-top: 80px;
+        }
+        
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active { color: var(--primary); border-bottom: 2px solid var(--secondary); }
+        
+        .cta-button {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(26, 95, 74, 0.3);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 60px 0;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; }
+        
+        .services-section { padding: 80px 0; }
+        
+        .service-full {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .service-full:nth-child(even) { direction: rtl; }
+        .service-full:nth-child(even) > * { direction: ltr; }
+        
+        .service-image-full {
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        
+        .service-content-full { padding: 50px; }
+        .service-content-full h2 { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+        .service-content-full p { color: var(--text-light); margin-bottom: 20px; }
+        .service-content-full ul { list-style: none; margin-bottom: 30px; }
+        .service-content-full li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            padding-left: 30px;
+            position: relative;
+        }
+        .service-content-full li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .cta-section {
+            background: var(--primary);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-section p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+        .cta-section .cta-button { background: var(--secondary); color: var(--text); }
+        
+        footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand .logo { color: var(--white); margin-bottom: 20px; display: block; }
+        .footer-brand p { color: rgba(255,255,255,0.7); }
+        
+        .footer-column h4 { color: var(--white); margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 10px; }
+        .footer-column a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .footer-column a:hover { color: var(--secondary); }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 20px; }
+            .service-full { grid-template-columns: 1fr; }
+            .service-full:nth-child(even) { direction: ltr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Fisioterapia Premium</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html" class="active">Servicios</a></li>
+                    <li><a href="equipo.html">Equipo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="contacto.html" class="cta-button">Reservar Cita</a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Nuestros Servicios</h1>
+            <p>Tratamientos especializados para cada necesidad de tu cuerpo</p>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="service-full">
+                <div class="service-image-full" style="background: linear-gradient(135deg, #1a5f4a, #2d8a6e);">🏃</div>
+                <div class="service-content-full">
+                    <h2>Fisioterapia Deportiva</h2>
+                    <p>Especializados en el tratamiento y prevención de lesiones en atletas profesionales y amateurs. Nuestro enfoque integral garantiza una recuperación óptima y un retorno seguro a la actividad física.</p>
+                    <ul>
+                        <li>Tratamiento de lesiones musculares (esguinces, roturas fibrilares)</li>
+                        <li>Rehabilitación de lesiones ligamentosas (LC, LCA)</li>
+                        <li>Programa de prevención de lesiones</li>
+                        <li>Readaptación deportiva personalizada</li>
+                        <li>Vendajes funcionales y neuromusculares</li>
+                        <li>Asesoramiento sobre entrenamiento</li>
+                    </ul>
+                    <a href="contacto.html" class="cta-button">Solicitar Información</a>
+                </div>
+            </div>
+
+            <div class="service-full">
+                <div class="service-image-full" style="background: linear-gradient(135deg, #c9a962, #e0c078);">💪</div>
+                <div class="service-content-full">
+                    <h2>Tratamiento del Dolor</h2>
+                    <p>Abordaje integral del dolor crónico y agudo mediante técnicas avanzadas de fisioterapia. Recuperamos tu calidad de vida eliminando el dolor de forma duradera.</p>
+                    <ul>
+                        <li>Dolor de espalda (cervical, dorsal, lumbar)</li>
+                        <li>Ciática y hernias discales</li>
+                        <li>Dolor de cabeza tensional</li>
+                        <li>Fibromialgia y dolor crónico</li>
+                        <li>Tratamiento de puntos gatillo</li>
+                        <li>Terapia manual avanzada</li>
+                    </ul>
+                    <a href="contacto.html" class="cta-button">Solicitar Información</a>
+                </div>
+            </div>
+
+            <div class="service-full">
+                <div class="service-image-full" style="background: linear-gradient(135deg, #636e72, #81969a);">🩺</div>
+                <div class="service-content-full">
+                    <h2>Rehabilitación Postquirúrgica</h2>
+                    <p>Programa de recuperación supervisado tras intervenciones quirúrgicas ortopédicas, neurológicas y traumatológicas. Garantizamos una rehabilitación segura y efectiva.</p>
+                    <ul>
+                        <li>Rehabilitación tras cirugía de rodilla (prótesis, LCA)</li>
+                        <li>Recuperación tras cirugía de hombro</li>
+                        <li>Rehabilitación de columna vertebral</li>
+                        <li>Tratamiento postquirúrgico de cadera</li>
+                        <li>Rehabilitación neurológica (ICTUS, párkinson)</li>
+                        <li>Ejercicio terapéutico personalizado</li>
+                    </ul>
+                    <a href="contacto.html" class="cta-button">Solicitar Información</a>
+                </div>
+            </div>
+
+            <div class="service-full">
+                <div class="service-image-full" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">🫁</div>
+                <div class="service-content-full">
+                    <h2>Fisioterapia Respiratoria</h2>
+                    <p>Tratamientos especializados para mejorar la función pulmonar en pacientes con enfermedades respiratorias crónicas y agudas.</p>
+                    <ul>
+                        <li>Enfermedad Pulmonar Obstructiva Crónica (EPOC)</li>
+                        <li>Asma y bronquitis</li>
+                        <li>Fibrosis quística</li>
+                        <li>Rehabilitación pre y postquirúrgica torácica</li>
+                        <li>Técnicas de drenaje bronquial</li>
+                        <li>Reeducación respiratoria</li>
+                    </ul>
+                    <a href="contacto.html" class="cta-button">Solicitar Información</a>
+                </div>
+            </div>
+
+            <div class="service-full">
+                <div class="service-image-full" style="background: linear-gradient(135deg, #00b894, #55efc4);">🎯</div>
+                <div class="service-content-full">
+                    <h2>Readaptación Física</h2>
+                    <p>Programa integral para recuperar la condición física tras lesiones o períodos de inactividad. Volverás a tu mejor versión.</p>
+                    <ul>
+                        <li>Evaluación funcional completa</li>
+                        <li>Programas de fuerza y resistencia</li>
+                        <li>Mejora de movilidad y flexibilidad</li>
+                        <li>Entrenamiento de propiocepción</li>
+                        <li>Progresión individualizada</li>
+                        <li>Seguimiento continuo</li>
+                    </ul>
+                    <a href="contacto.html" class="cta-button">Solicitar Información</a>
+                </div>
+            </div>
+
+            <div class="service-full">
+                <div class="service-image-full" style="background: linear-gradient(135deg, #fd79a8, #f8a5c2);">✨</div>
+                <div class="service-content-full">
+                    <h2>Tratamientos Especializados</h2>
+                    <p>Servicios complementarios para potenciar tus resultados y abordar necesidades específicas de salud y bienestar.</p>
+                    <ul>
+                        <li>Fisioterapia geriátrica</li>
+                        <li>Fisioterapia pediátrica</li>
+                        <li>Fisioterapia obstétrica y uroginecológica</li>
+                        <li>Tratamiento de Temporomandibular (ATM)</li>
+                        <li>Drenaje linfático manual</li>
+                        <li>Electrólisis percutánea (EPI)</li>
+                    </ul>
+                    <a href="contacto.html" class="cta-button">Solicitar Información</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿No Sabes Qué Servicio Necesitas?</h2>
+            <p>Nuestro equipo te orientará sobre el tratamiento más adecuado para tu caso. ¡Contáctanos!</p>
+            <a href="contacto.html" class="cta-button">Hablar con un Especialista</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Fisioterapia Premium</a>
+                    <p>Tu centro de confianza para tratamientos de fisioterapia especializados. Comprometidos con tu bienestar y recuperación.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="servicios.html">Fisioterapia Deportiva</a></li>
+                        <li><a href="servicios.html">Tratamiento del Dolor</a></li>
+                        <li><a href="servicios.html">Rehabilitación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="equipo.html">Nuestro Equipo</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>📍 Calle Principal 123</li>
+                        <li>📞 900 123 456</li>
+                        <li>✉️ info@fisiopremium.es</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Fisioterapia Premium. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y Citas | Fisioterapia Premium</title>
+    <meta name="description" content="Contacta con nosotros para reservar tu cita de fisioterapia. Teléfono, email, formulario online y ubicación. Estamos aquí para ayudarte.">
+    <meta name="keywords" content="contacto fisioterapia, cita previa, reservar cita, telefono fisioterapeuta, formulario contacto,donde estamos">
+    <meta property="og:title" content="Contacto y Citas | Fisioterapia Premium">
+    <meta property="og:description" content="Reserva tu cita hoy mismo">
+    <link rel="canonical" href="https://baldomeromero16-blip.github.io/fisio-pro/contacto.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f4a;
+            --primary-dark: #134438;
+            --secondary: #c9a962;
+            --light: #f8f6f1;
+            --white: #ffffff;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --shadow: 0 10px 40px rgba(26, 95, 74, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--light);
+            padding-top: 80px;
+        }
+        
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active { color: var(--primary); border-bottom: 2px solid var(--secondary); }
+        
+        .cta-button {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 60px 0;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 80px 0;
+        }
+        
+        .contact-form-section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-form-section > p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-success {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .contact-info-section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info-section > p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-card h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .contact-card p { color: var(--text-light); }
+        .contact-card a { color: var(--primary); text-decoration: none; }
+        
+        .schedule {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .schedule h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-item:last-child { border-bottom: none; }
+        .schedule-item span:first-child { font-weight: 500; }
+        .schedule-item span:last-child { color: var(--text-light); }
+        
+        .map-section {
+            padding: 0 0 80px;
+        }
+        
+        .map-container {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            background: linear-gradient(135deg, #1a5f4a 0%, #2d8a6e 100%);
+        }
+        
+        .faq-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+        
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .faq-item {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .faq-item h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .faq-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand .logo { color: var(--white); margin-bottom: 20px; display: block; }
+        .footer-brand p { color: rgba(255,255,255,0.7); }
+        
+        .footer-column h4 { color: var(--white); margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 10px; }
+        .footer-column a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 20px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Fisioterapia Premium</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="equipo.html">Equipo</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="contacto.html" class="cta-button">Reservar Cita</a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Contacto y Citas</h1>
+            <p>Estamos aquí para ayudarte. Contáctanos</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-form-section">
+                    <h2>Reservar Cita</h2>
+                    <p>Rellena el formulario y te contactaremos en menos de 24 horas</p>
+                    
+                    <div class="contact-form">
+                        <div class="form-success" id="formSuccess">
+                            ✅ ¡Mensaje enviado con éxito! Te contactaremos pronto.
+                        </div>
+                        
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Nombre completo *</label>
+                                    <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Teléfono *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="900 123 456">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Servicio de interés</label>
+                                <select id="service" name="service">
+                                    <option value="">Selecciona un servicio</option>
+                                    <option value="deportiva">Fisioterapia Deportiva</option>
+                                    <option value="dolor">Tratamiento del Dolor</option>
+                                    <option value="rehabilitacion">Rehabilitación Postquirúrgica</option>
+                                    <option value="respiratoria">Fisioterapia Respiratoria</option>
+                                    <option value="readaptacion">Readaptación Física</option>
+                                    <option value="otro">Otro / No estoy seguro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Mensaje (opcional)</label>
+                                <textarea id="message" name="message" placeholder="Cuéntanos brevemente tu situación o pregunta..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="cta-button" style="width: 100%;">Enviar Solicitud de Cita</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="contact-info-section">
+                    <h2>Otros Canales</h2>
+                    <p>También puedes contactarnos por这些渠道</p>
+                    
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h3>Teléfono</h3>
+                                <p><a href="tel:900123456">900 123 456</a></p>
+                                <p>Lunes a viernes: 9h - 20h</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <h3>Email</h3>
+                                <p><a href="mailto:info@fisiopremium.es">info@fisiopremium.es</a></p>
+                                <p>Respondemos en 24h</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h3>Dirección</h3>
+                                <p>Calle Principal 123</p>
+                                <p>28001 Madrid, España</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule">
+                        <h3>🕐 Horario</h3>
+                        <div class="schedule-item">
+                            <span>Lunes - Viernes</span>
+                            <span>9:00 - 21:00</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Sábados</span>
+                            <span>10:00 - 14:00</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Domingos</span>
+                            <span>Cerrado</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Urgencias</span>
+                            <span>24h (solo llamadas)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container">
+                📍 Calle Principal 123, Madrid
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Preguntas Frecuentes</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>¿Necesito prescripción médica?</h3>
+                    <p>No, puedes acudir directamente sin prescripción. Nuestros fisioterapeutas realizaran una evaluación inicial completa para diseñar tu tratamiento.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>¿Cuánto dura una sesión?</h3>
+                    <p>Las sesiones suelen durar entre 45-60 minutos, dependiendo del tipo de tratamiento y tus necesidades específicas.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>¿Cuántas sesiones necesito?</h3>
+                    <p>El número de sesiones varía según tu condición. Tras la primera evaluación, te proporcionaremos un plan de tratamiento estimado.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>¿Aceptáis seguros médicos?</h3>
+                    <p>Trabajamos con las principales aseguradoras. Consulta con tu mutuelle o seguro para conocer tu cobertura.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>¿Qué debo llevar a la primera cita?</h3>
+                    <p>Es recomendable traer ropa cómoda y cualquier informe médico o prueba diagnóstica que tengas relacionada con tu lesión.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>¿Ofrecéis parking?</h3>
+                    <p>Sí, tenemos parking privado gratuito para nuestros pacientes. También hay parking público a 50 metros.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Fisioterapia Premium</a>
+                    <p>Tu centro de confianza para tratamientos de fisioterapia especializados.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="servicios.html">Fisioterapia Deportiva</a></li>
+                        <li><a href="servicios.html">Tratamiento del Dolor</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="equipo.html">Nuestro Equipo</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>📍 Calle Principal 123</li>
+                        <li>📞 900 123 456</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Fisioterapia Premium. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('formSuccess').style.display = 'block';
+            this.reset();
+            setTimeout(() => {
+                document.getElementById('formSuccess').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
